@@ -392,7 +392,11 @@ static int demod_cotag(int32_t *samples, int num_samples, int clock, int clock_s
         }
     }
 
-    PrintAndLogEx(SUCCESS, "COTAG - Card number " _GREEN_("%u") "  ( 0x%06X )", c_num, c_num);
+    // Field is Wiegand-style: top 8 bits facility code, bottom 16 bits card number
+    uint8_t facility = (c_num >> 16) & 0xFF;
+    uint16_t card = c_num & 0xFFFF;
+
+    PrintAndLogEx(SUCCESS, "COTAG - Facility " _GREEN_("%u") "  Card number " _GREEN_("%u") "  ( 0x%06X )", facility, card, c_num);
 
     rv = PM3_SUCCESS;
 end:
